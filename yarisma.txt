@@ -1,0 +1,52 @@
+Overview
+Datathon 2025 başlıyor! Kurallar, tanım, değerlendirme ve kod kısımlarını detaylı olarak incelemeyi unutmayın!
+
+Datathon 2025 Ana Görev
+Dataset içerisinde hayali bir e-ticaret sitesinin kullanıcı datası bulunmaktadır. 100.000'den fazla row'un içerisinde kullanıcıların her bir seans (session)'da yaptığı görüntüleme, sepete ekleme, satın alma vb. hareketler (event) bulunmaktadır. Endüstride hesaplanan session_value, yani e-ticaret sitesi için o seansın değeri train datasetinde verilmiştir. Yarışmacılardan beklenen test veri setindeki verilere göre her bir seansın session_value'sunun tahmin edilmesidir.
+
+Dosyalar
+train.csv - training veri seti
+test.csv - test veri seti (tahmin edilmesi gereken veriler)
+sample_submission.csv - submit etmeniz gereken format
+
+Genel Akış:
+
+Aşama: Kaggle online yarışma 26 Ağustos 20.00 - 31 Ağustos 23.59
+Aşama: Kaggle'da ilk 10'a girmeye hak kazanan takım ve bireylerin online olarak jüriye sunum yapması (tarihleri ve formatı finale kalan takımlara ayrıca belirtilecektir). Yarışmanın ödüllerini kazanacak ilk 3 takım, sunum sonrası değerlendirmeden sonra belirlenecektir.
+Aşama: İlk 3'e giren takım / bireylerin BTK Akademi bünyesinde düzenlenecek olan ödül töreni ve Veri Bilimi Zirvesi'ne davet edilmesi (tarihleri ilgili takımlara iletilecektir)
+
+
+Description
+Google ve Girişimcilik Vakfı ile birlikte düzenlediğimiz Türkiye'de veri bilimine gönül vermiş herkese açık ve öğrendiklerini pratiğe dökme şansını yakalayacağı veri yarışmamız Datathon 2025 başlıyor!
+
+BTK Akademi çevrim içi eğitim portalı üzerinden tüm kayıtlı öğrencilere istatistik, veri bilimi, veri analizi, büyük veri, makine öğrenmesi, derin öğrenme, Python programlama gibi konularda çeşitli eğitimler uzun bir süredir sunulmaktadır. Bu eğitimleri alan ve veri bilimi alanına giriş yapmak isteyen öğrenciler için Google ve Girvak iş birliğiyle 2025 Datathon planlaması yapılmıştır. İlki 2022 yılında gerçekleştirilen Datathon aktivitemiz 2025 yılında da tekrar Türkiye'de veri bilimine gönül vermiş herkese açık olarak yayınlanmıştır.
+
+Datathon'un amacı veri bilimine giriş yapmakta olan öğrencilerin teorik bilgilerini pratiğe dökmesi için bir fırsat sunmanın yanı sıra endüstri profesyonellerinin de kendi bilgilerini test etmesine olanak tanımaktır. BTK Akademi içerisinde Datathon aktivitemizi ve aynı zamanda veri bilimi ile ilgili diğer tüm bilgileri destekleyecek içerikler hali hazırda ücretsiz olarak kullanıma sunulmuştur.
+
+Yarışmaya katılmadan önce kurallar bölümünün mutlaka incelenmesini tavsiye ederiz.
+
+Yarışmada resmi olarak ilk 10'a kalıp jüriye sunum yapabilme hakkını elde etmek için BTK Akademi üzerinden başvurunuzu yapmış olmanız gerekmektedir. Başvuru yapmayan kişiler veya takımlar elenecek ve ilk 10 ekip BTK Akademi tarafından yarışma bittikten sonra ayrıca duyurulacaktır.
+
+Not: İlk 10 takımın belirlenmesi için BTK Akademi yarışmacı takımlardan çalışma dosyalarının haricinde ek materyal talep edebilir.
+
+Evaluation
+Bu yarışma, her bir örnek verinin Session Value değerini doğru bir şekilde tahmin etmeyi amaçlamaktadır. Yarışmanın başarısını ölçmek için kullanılacak metrik ise MSE olacaktır.
+
+Ortalama kare sapma (MSE), bir yanda gerçek ya da tahmin edilen değerler ile diğer yanda gözlemlenen değerler ya da bir tahmin edici arasındaki farkların yakından ilişkili ve sıklıkla kullanılan ölçümlerden biridir.
+
+
+Dataset Description
+Dataset içerisinde hayali bir e-ticaret sitesinin kullanıcı datası bulunmaktadır. 100.000'den fazla row'un içerisinde kullanıcıların her bir seans (session)'da yaptığı görüntüleme, sepete ekleme, satın alma vb. hareketler (event) bulunmaktadır. Endüstride hesaplanan session_value, yani e-ticaret sitesi için o seansın değeri train datasetinde verilmiştir. Yarışmacılardan beklenen test veri setindeki verilere göre her bir seansın session_value'sunun tahmin edilmesidir.
+
+Dosyalar
+train.csv - training veri seti
+test.csv - test veri seti (tahmin edilmesi gereken veriler)
+sample_submission.csv - submit etmeniz gereken format
+Columns
+event_type - kullanıcının e-ticaret sitesindeki görüntüleme, sepete ekleme, sepetten çıkarma veya satın alma hareketleri
+product_id - ürün id
+category_id - ürünün içinde bulunduğu kategori id'si
+user_id - kullanıcının id'si
+user_session - kullanıcının session'ının id'si
+session_value - o session'ın e-ticaret sitesi için değeri. bu değer endüstride kullanıcının daha önceki alışveriş alışkanlıklarından beslenen bir algoritmayla numaraya çevrilmiş hali.
+

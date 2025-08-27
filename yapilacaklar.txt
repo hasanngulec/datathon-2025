@@ -1,0 +1,167 @@
+1. 📂 Veri Yükleme & İlk Kontroller
+	•	train.csv, test.csv, sample_submission.csv dosyalarını yükle.
+	•	Boyutları, sütunları, veri tiplerini kontrol et.
+	•	Eksik değer var mı? → Yok ✅
+	•	Duplicate satır var mı? → Var (1,328 adet), flag olarak ekle.
+	•	event_time → datetime formatına dönüştür.
+
+⸻
+
+2. 🔎 Keşifsel Veri Analizi (EDA)
+
+a) Tekil Dağılımlar
+	•	event_type dağılımı → % kaçı view / add_cart / purchase?
+	•	session_value dağılımı → Çarpıklık, outlier var mı?
+	•	category_id / product_id → en popüler ürün/kategori.
+	•	user_id → en aktif kullanıcılar.
+
+b) İlişkiler
+	•	Purchase içeren session'ların ortalama session_value'su.
+	•	Sadece view olan session'ların ortalama session_value'su.
+	•	Kategoriler arasında session_value farkı var mı?
+
+c) Zaman Analizi
+	•	Günün saatine göre session_value değişiyor mu?
+	•	Hafta içi ↔ hafta sonu farkı var mı?
+
+⸻
+
+3. 🧹 Veri Temizleme & Hazırlık
+	•	Duplicate satırları flag olarak ekle (is_duplicate, duplicate_count) - silme, analiz et.
+	•	Çok seyrek görülen ürün/kategori/kullanıcı → frekans bazlı gruplandır.
+	•	Outlier session_value → log-transform uygula (çarpıklık 7.99 → 0.27'ye düşüyor).
+	•	Outlier'ları flag olarak ekle (is_outlier) - silme, ayrı modelle.
+	•	Outlier session'lar genelde daha fazla event içeriyor (5.05 vs 1.67) - bu pattern'i kullan.
+	•	✅ FLAG'LER EKLENDİ: is_duplicate, duplicate_count, is_outlier, session_value_log
+	•	✅ VERİ SETİ HAZIR: train_with_flags.csv (70,736 session, 11 sütun)
+
+⸻
+
+4. 🧩 Feature Engineering (En Kritik Adım)
+
+**ÖNEMLİ: Event'leri Session Bazında Birleştir!**
+Her session_id için özet çıkar → çünkü hedef değişken session_value session-level.
+- 141,219 event satırı → 70,736 session satırı
+- Her session için 1 tane session_value tahmin edilecek
+- Event'ler feature olarak kullanılacak, hedef değil
+
+**Session Bazında Birleştirme Adımları:**
+1. Event'leri user_session bazında grupla
+2. Her session için event sayılarını hesapla
+3. Zaman bilgilerini özetle (ilk/son event, süre)
+4. Ürün ve kategori sayılarını hesapla
+5. Kullanıcı bazlı geçmiş bilgileri ekle
+6. Final dataset: 70,736 satır × 50+ feature
+
+**Olası Feature'lar:**
+
+a) Event Bazlı (Session Bazında Özetlenmiş):
+	•	total_events (session'daki toplam event sayısı)
+	•	view_count / add_cart_count / purchase_count
+	•	view_to_cart_ratio = add_cart / view (0'a bölme kontrolü yap)
+	•	cart_to_purchase_ratio = purchase / add_cart (0'a bölme kontrolü yap)
+	•	is_purchase_session (binary flag - BUY event'i var mı?)
+	•	event_type_distribution (her event type'ın yüzdesi)
+	•	Event Sequence Feature'ları:
+	•	view_before_purchase_count (purchase'dan önce kaç view)
+	•	cart_to_purchase_time (sepete ekleme → satın alma süresi)
+	•	event_sequence_pattern (view→add_cart→purchase gibi)
+
+b) Duplicate & Outlier Flag'leri:
+	•	is_duplicate (session'da duplicate var mı?)
+	•	duplicate_count (kaç duplicate satır var?)
+	•	Gelişmiş Duplicate Feature'ları:
+	•	same_product_duplicate_count (aynı ürün için kaç duplicate)
+	•	duplicate_product_ratio (duplicate olan ürün / toplam ürün)
+	•	duplicate_event_type_pattern (hangi event type'lar duplicate oluyor)
+	•	is_outlier (session outlier mı?)
+	•	session_value_log (log transform edilmiş değer)
+
+c) Ürün & Kategori Bazlı:
+	•	unique_product_count
+	•	unique_category_count
+	•	en çok görülen kategori
+	•	en çok görülen ürün
+	•	Kategori Bazlı Oranlar:
+	•	purchase_category_ratio (purchase edilen kategori / tüm kategori sayısı)
+	•	high_value_category_count (yüksek session_value'lu kategori sayısı)
+
+d) Zaman Bazlı (Session Bazında Özetlenmiş):
+	•	session_duration (ilk ve son event arasındaki süre - dakika cinsinden)
+	•	hour_of_day (0–23) - en çok event olan saat
+	•	day_of_week (Pazartesi–Pazar) - en çok event olan gün
+	•	is_weekend (0/1)
+	•	time_between_events (event'ler arası ortalama süre)
+
+e) Kullanıcı Bazlı (Session Bazında Özetlenmiş):
+	•	user_total_sessions (o kullanıcının kaç session'ı var?)
+	•	user_avg_session_value (train setinde geçmiş session ortalaması)
+	•	user_purchase_ratio (kaç session'ı purchase ile bitmiş?)
+	•	user_session_frequency (kullanıcının session yapma sıklığı)
+	•	Recency Feature'ları:
+	•	time_since_last_session (son session'dan bu yana geçen süre)
+	•	user_session_recency_score (recency bazlı skor)
+
+⸻
+
+5. 🔧 Encoding & Transformation
+	•	Categorical değişkenler:
+	•	event_type → one-hot encoding.
+	•	category_id → one-hot veya target encoding.
+	•	product_id & user_id → frequency encoding (çok cardinality var).
+	•	Sayısal değişkenler:
+	•	session_value → log-transform (skew varsa).
+	•	süre/ratio feature'larını standardize et (opsiyonel).
+
+⸻
+
+6. 🤖 Modelleme
+
+a) Baseline
+	•	Ridge/Lasso Regression → referans skor için (regularization için).
+
+b) Daha Güçlü Modeller
+	•	Tree-based modeller:
+	•	Random Forest
+	•	XGBoost
+	•	LightGBM (en hızlı ve büyük ihtimalle en iyi sonuç).
+	•	Neden? → Hem kategorik hem sayısal veriyi iyi işler, non-linear ilişkileri yakalar.
+
+c) Ensemble
+	•	Basit blending ile başla (ağırlıklı ortalama)
+	•	Zaman kalırsa stacking dene
+	•	Model performanslarına göre ağırlık belirle
+
+d) Outlier Handling Stratejisi
+	•	Normal session'lar için ana model
+	•	Outlier session'lar için ayrı model (is_outlier=1)
+	•	İki modeli ensemble'da birleştir
+	•	Duplicate flag'lerini feature olarak kullan
+
+⸻
+
+7. 📏 Değerlendirme
+	•	Metrik: MSE + RMSE (business yorumlaması için)
+	•	Cross-validation kullan (ör. K-Fold).
+	•	Train-test split stratejileri:
+	•	Random split: user_session bazlı ayır → leakage olmamalı
+	•	Time-based split: İlk 80% zaman → son 20% zaman (daha gerçekçi)
+	•	Session bazında split yap (event bazında değil).
+	•	Outlier ve normal session'ları ayrı ayrı değerlendir.
+
+⸻
+
+8. 🚀 Tahmin & Submission
+	•	Test verisini aynı pipeline'dan geçir:
+		- Event'leri session bazında birleştir (train ile aynı feature'ları hesapla)
+		- Aynı encoding ve transformation'ları uygula
+		- Model ile tahmin yap
+	•	sample_submission.csv formatına uygun hale getir.
+	•	Kaggle'a yükle.
+
+⸻
+
+9. 🧐 Modeli İyileştirme
+	•	Feature importance incele (hangi değişkenler en çok etkili?).
+	•	Outlier handling → çok yüksek session_value'ları ayrıca modellemeyi dene.
+	•	Kullanıcı bazlı geçmiş davranışlardan daha sofistike feature'lar türet (örneğin: RFM analizi → Recency, Frequency, Monetary).
