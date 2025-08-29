@@ -16,29 +16,34 @@ parts/
 sdist/
 var/
 wheels/
-pip-wheel-metadata/
-share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
 
-# Virtual environments
-datathon_venv/
+# Virtual Environment
+datathon_env/
 venv/
 env/
 ENV/
 
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# Data files
+# Data files (too large for GitHub)
 *.csv
-datasets/
+*.xlsx
+*.parquet
+*.h5
+*.hdf5
 
-# Results and submissions
-*.json
-catboost_info/
+# Results and outputs
+results/
+outputs/
+models/
+*.pkl
+*.joblib
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
 
 # IDE
 .vscode/
@@ -48,12 +53,14 @@ catboost_info/
 
 # OS
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
 
 # Logs
 *.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/

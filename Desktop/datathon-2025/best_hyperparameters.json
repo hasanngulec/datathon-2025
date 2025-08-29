@@ -1,0 +1,15 @@
+{
+  "RandomForest": {
+    "max_depth": 14,
+    "max_features": 0.3,
+    "min_samples_leaf": 2,
+    "min_samples_split": 7,
+    "n_estimators": 225
+  },
+  "Ridge": {
+    "alpha": 184.20699693267164,
+    "solver": "svd"
+  },
+  "Best_Model": "Tuned RandomForest",
+  "Best_MSE": 402.27743699078616
+}
