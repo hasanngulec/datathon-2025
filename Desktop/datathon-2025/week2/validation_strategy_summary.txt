@@ -1,0 +1,29 @@
+DATATHON 2025 - VALIDATION STRATEGY SUMMARY
+============================================================
+
+🎯 VALIDATION OBJECTIVES:
+- Overfitting kontrolü
+- Model generalization assessment
+- Robust performance estimation
+- Temporal drift detection
+
+📊 VALIDATION STRATEGIES:
+1. Time-based validation (16 days train / 5 days valid)
+2. Stratified validation (quantile-based stratification)
+3. 5-fold Cross-validation (StratifiedKFold + TimeSeriesSplit)
+4. Holdout validation (15% final evaluation)
+
+🤖 MODEL VALIDATION RESULTS:
+RandomForest - TimeSeriesSplit:
+   MSE: 126.06 ± 65.68
+   RMSE: 11.23
+   CV Stability: 0.521
+
+Ridge - TimeSeriesSplit:
+   MSE: 172.53 ± 33.28
+   RMSE: 13.14
+   CV Stability: 0.193
+
+🏆 RECOMMENDATIONS:
+Most stable: Ridge - TimeSeriesSplit (stability: 0.193)
+Best performance: RandomForest - TimeSeriesSplit (MSE: 126.06)

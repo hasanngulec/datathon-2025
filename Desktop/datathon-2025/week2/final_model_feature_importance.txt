@@ -1,0 +1,257 @@
+DATATHON 2025 - COMPLETE USER SEGMENTATION FEATURE IMPORTANCE
+================================================================================
+
+Model: ExtraTreesRegressor (Default Parameters)
+Method: User Segmentation Features (Complete Set)
+Best MSE: 257.96 (User Segmentation method)
+Date: 2025-08-30 01:14:20
+Total Features: 53
+
+COMPLETE FEATURE IMPORTANCE RANKING (by percentage):
+--------------------------------------------------------------------------------
+
+Total Importance Sum: 1.000000 (should be ~1.0)
+
+  1. has_buy                                       |  46.764% | 0.467639
+  2. user_max_session_value                        |  17.663% | 0.176627
+  3. user_avg_session_value                        |   9.924% | 0.099243
+  4. user_min_session_value                        |   7.282% | 0.072815
+  5. count_buy                                     |   6.872% | 0.068718
+  6. has_add_cart                                  |   2.082% | 0.020823
+  7. user_total_value                              |   2.016% | 0.020162
+  8. user_std_session_value                        |   1.005% | 0.010054
+  9. user_is_single_session                        |   0.611% | 0.006113
+ 10. event_count_check                             |   0.433% | 0.004334
+ 11. total_events                                  |   0.406% | 0.004057
+ 12. unique_products                               |   0.389% | 0.003894
+ 13. unique_categories                             |   0.368% | 0.003685
+ 14. sequence_length                               |   0.360% | 0.003603
+ 15. unique_transitions                            |   0.303% | 0.003034
+ 16. user_events_per_session                       |   0.263% | 0.002634
+ 17. user_total_events                             |   0.233% | 0.002326
+ 18. user_unique_products                          |   0.187% | 0.001869
+ 19. user_products_per_session                     |   0.179% | 0.001789
+ 20. ratio_remove                                  |   0.172% | 0.001715
+ 21. user_total_sessions                           |   0.169% | 0.001694
+ 22. count_add_cart                                |   0.161% | 0.001610
+ 23. user_unique_categories                        |   0.159% | 0.001593
+ 24. hour_mean                                     |   0.146% | 0.001462
+ 25. hour_min                                      |   0.145% | 0.001448
+ 26. hour_max                                      |   0.123% | 0.001231
+ 27. user_activity_span_days                       |   0.105% | 0.001047
+ 28. user_is_power_user                            |   0.101% | 0.001009
+ 29. day_of_week                                   |   0.095% | 0.000950
+ 30. ratio_buy                                     |   0.095% | 0.000945
+ 31. is_single_buy                                 |   0.091% | 0.000913
+ 32. day_of_week_encoded                           |   0.089% | 0.000887
+ 33. has_view                                      |   0.085% | 0.000849
+ 34. hour_span                                     |   0.080% | 0.000802
+ 35. ratio_view                                    |   0.079% | 0.000786
+ 36. ratio_add                                     |   0.072% | 0.000720
+ 37. has_remove_cart                               |   0.071% | 0.000714
+ 38. business_hours_ratio                          |   0.067% | 0.000672
+ 39. session_duration_minutes                      |   0.064% | 0.000636
+ 40. user_is_regular                               |   0.061% | 0.000609
+ 41. unique_event_types                            |   0.057% | 0.000572
+ 42. peak_hours_ratio                              |   0.055% | 0.000552
+ 43. is_weekend                                    |   0.050% | 0.000505
+ 44. buy_peak_hours_ratio                          |   0.050% | 0.000502
+ 45. dominant_time_of_day_encoded                  |   0.044% | 0.000443
+ 46. count_view                                    |   0.039% | 0.000389
+ 47. count_remove_cart                             |   0.033% | 0.000332
+ 48. completed_view_to_cart                        |   0.024% | 0.000235
+ 49. completed_full_funnel                         |   0.022% | 0.000224
+ 50. completed_cart_to_buy                         |   0.018% | 0.000179
+ 51. is_view_only                                  |   0.017% | 0.000173
+ 52. is_single_view                                |   0.010% | 0.000100
+ 53. is_single_add_cart                            |   0.008% | 0.000082
+
+================================================================================
+DETAILED FEATURE CATEGORIES ANALYSIS:
+================================================================================
+
+
+BOOLEAN INDICATOR FEATURES:
+Total Category Importance: 49.18%
+Number of Features: 9
+Features (sorted by importance):
+  - has_buy                                  :  46.764% | 0.467639
+  - has_add_cart                             :   2.082% | 0.020823
+  - is_single_buy                            :   0.091% | 0.000913
+  - has_view                                 :   0.085% | 0.000849
+  - has_remove_cart                          :   0.071% | 0.000714
+  - is_weekend                               :   0.050% | 0.000505
+  - is_view_only                             :   0.017% | 0.000173
+  - is_single_view                           :   0.010% | 0.000100
+  - is_single_add_cart                       :   0.008% | 0.000082
+
+USER AGGREGATION FEATURES:
+Total Category Importance: 39.19%
+Number of Features: 12
+Features (sorted by importance):
+  - user_max_session_value                   :  17.663% | 0.176627
+  - user_avg_session_value                   :   9.924% | 0.099243
+  - user_min_session_value                   :   7.282% | 0.072815
+  - user_total_value                         :   2.016% | 0.020162
+  - user_std_session_value                   :   1.005% | 0.010054
+  - user_events_per_session                  :   0.263% | 0.002634
+  - user_total_events                        :   0.233% | 0.002326
+  - user_unique_products                     :   0.187% | 0.001869
+  - user_products_per_session                :   0.179% | 0.001789
+  - user_total_sessions                      :   0.169% | 0.001694
+  - user_unique_categories                   :   0.159% | 0.001593
+  - user_activity_span_days                  :   0.105% | 0.001047
+
+EVENT COUNT FEATURES:
+Total Category Importance: 7.10%
+Number of Features: 4
+Features (sorted by importance):
+  - count_buy                                :   6.872% | 0.068718
+  - count_add_cart                           :   0.161% | 0.001610
+  - count_view                               :   0.039% | 0.000389
+  - count_remove_cart                        :   0.033% | 0.000332
+
+SEQUENCE FEATURES:
+Total Category Importance: 1.10%
+Number of Features: 3
+Features (sorted by importance):
+  - event_count_check                        :   0.433% | 0.004334
+  - sequence_length                          :   0.360% | 0.003603
+  - unique_transitions                       :   0.303% | 0.003034
+
+TEMPORAL FEATURES:
+Total Category Importance: 0.96%
+Number of Features: 11
+Features (sorted by importance):
+  - hour_mean                                :   0.146% | 0.001462
+  - hour_min                                 :   0.145% | 0.001448
+  - hour_max                                 :   0.123% | 0.001231
+  - day_of_week                              :   0.095% | 0.000950
+  - day_of_week_encoded                      :   0.089% | 0.000887
+  - hour_span                                :   0.080% | 0.000802
+  - business_hours_ratio                     :   0.067% | 0.000672
+  - session_duration_minutes                 :   0.064% | 0.000636
+  - peak_hours_ratio                         :   0.055% | 0.000552
+  - buy_peak_hours_ratio                     :   0.050% | 0.000502
+  - dominant_time_of_day_encoded             :   0.044% | 0.000443
+
+USER BEHAVIOR FEATURES:
+Total Category Importance: 0.77%
+Number of Features: 3
+Features (sorted by importance):
+  - user_is_single_session                   :   0.611% | 0.006113
+  - user_is_power_user                       :   0.101% | 0.001009
+  - user_is_regular                          :   0.061% | 0.000609
+
+PRODUCT/CATEGORY FEATURES:
+Total Category Importance: 0.76%
+Number of Features: 2
+Features (sorted by importance):
+  - unique_products                          :   0.389% | 0.003894
+  - unique_categories                        :   0.368% | 0.003685
+
+SESSION LEVEL FEATURES:
+Total Category Importance: 0.46%
+Number of Features: 2
+Features (sorted by importance):
+  - total_events                             :   0.406% | 0.004057
+  - unique_event_types                       :   0.057% | 0.000572
+
+EVENT RATIO FEATURES:
+Total Category Importance: 0.42%
+Number of Features: 4
+Features (sorted by importance):
+  - ratio_remove                             :   0.172% | 0.001715
+  - ratio_buy                                :   0.095% | 0.000945
+  - ratio_view                               :   0.079% | 0.000786
+  - ratio_add                                :   0.072% | 0.000720
+
+CONVERSION FUNNEL FEATURES:
+Total Category Importance: 0.06%
+Number of Features: 3
+Features (sorted by importance):
+  - completed_view_to_cart                   :   0.024% | 0.000235
+  - completed_full_funnel                    :   0.022% | 0.000224
+  - completed_cart_to_buy                    :   0.018% | 0.000179
+
+================================================================================
+TOP FEATURES SUMMARY:
+================================================================================
+
+TOP 15 FEATURES (represent 96.48% of total importance):
+
+ 1. has_buy                                  :  46.764%
+ 2. user_max_session_value                   :  17.663%
+ 3. user_avg_session_value                   :   9.924%
+ 4. user_min_session_value                   :   7.282%
+ 5. count_buy                                :   6.872%
+ 6. has_add_cart                             :   2.082%
+ 7. user_total_value                         :   2.016%
+ 8. user_std_session_value                   :   1.005%
+ 9. user_is_single_session                   :   0.611%
+10. event_count_check                        :   0.433%
+11. total_events                             :   0.406%
+12. unique_products                          :   0.389%
+13. unique_categories                        :   0.368%
+14. sequence_length                          :   0.360%
+15. unique_transitions                       :   0.303%
+
+TOP 30 FEATURES (represent 98.81% of total importance):
+
+16. user_events_per_session                  :   0.263%
+17. user_total_events                        :   0.233%
+18. user_unique_products                     :   0.187%
+19. user_products_per_session                :   0.179%
+20. ratio_remove                             :   0.172%
+21. user_total_sessions                      :   0.169%
+22. count_add_cart                           :   0.161%
+23. user_unique_categories                   :   0.159%
+24. hour_mean                                :   0.146%
+25. hour_min                                 :   0.145%
+26. hour_max                                 :   0.123%
+27. user_activity_span_days                  :   0.105%
+28. user_is_power_user                       :   0.101%
+29. day_of_week                              :   0.095%
+30. ratio_buy                                :   0.095%
+
+--------------------------------------------------------------------------------
+LEAST IMPORTANT FEATURES:
+--------------------------------------------------------------------------------
+
+BOTTOM 15 FEATURES (represent only 0.553% of total importance):
+
+ 39. session_duration_minutes                 :   0.064%
+ 40. user_is_regular                          :   0.061%
+ 41. unique_event_types                       :   0.057%
+ 42. peak_hours_ratio                         :   0.055%
+ 43. is_weekend                               :   0.050%
+ 44. buy_peak_hours_ratio                     :   0.050%
+ 45. dominant_time_of_day_encoded             :   0.044%
+ 46. count_view                               :   0.039%
+ 47. count_remove_cart                        :   0.033%
+ 48. completed_view_to_cart                   :   0.024%
+ 49. completed_full_funnel                    :   0.022%
+ 50. completed_cart_to_buy                    :   0.018%
+ 51. is_view_only                             :   0.017%
+ 52. is_single_view                           :   0.010%
+ 53. is_single_add_cart                       :   0.008%
+
+================================================================================
+FEATURE IMPORTANCE STATISTICS:
+================================================================================
+
+Total Features: 53
+Mean Importance: 1.887%
+Median Importance: 0.105%
+Max Importance: 46.764% (has_buy)
+Min Importance: 0.008% (is_single_add_cart)
+Standard Deviation: 6.895%
+
+IMPORTANCE DISTRIBUTION:
+  Top 10% of features (>= 2.069%):   6 features
+  Top 25% of features (>= 0.360%):  14 features
+  Top 50% of features (>= 0.105%):  27 features
+  Top 75% of features (>= 0.061%):  40 features
+  Top 90% of features (>= 0.025%):  47 features
+  Top 95% of features (>= 0.018%):  50 features
+  Top 99% of features (>= 0.009%):  52 features
